@@ -36,37 +36,37 @@ export interface PressableProps
   /**
    * Called when the hover is activated to provide visual feedback.
    */
-  onHoverIn?: null | ((event: PressableEvent) => void);
+  onHoverIn?: null | ((event: PressableEvent) => void) | undefined;
 
   /**
    * Called when the hover is deactivated to undo visual feedback.
    */
-  onHoverOut?: null | ((event: PressableEvent) => void);
+  onHoverOut?: null | ((event: PressableEvent) => void) | undefined;
 
   /**
    * Called when a single tap gesture is detected.
    */
-  onPress?: null | ((event: PressableEvent) => void);
+  onPress?: null | ((event: PressableEvent) => void) | undefined;
 
   /**
    * Called when a touch is engaged before `onPress`.
    */
-  onPressIn?: null | ((event: PressableEvent) => void);
+  onPressIn?: null | ((event: PressableEvent) => void) | undefined;
 
   /**
    * Called when a touch is released before `onPress`.
    */
-  onPressOut?: null | ((event: PressableEvent) => void);
+  onPressOut?: null | ((event: PressableEvent) => void) | undefined;
 
   /**
    * Called when a long-tap gesture is detected.
    */
-  onLongPress?: null | ((event: PressableEvent) => void);
+  onLongPress?: null | ((event: PressableEvent) => void) | undefined;
 
   /**
    * A reference to the pressable element.
    */
-  ref?: React.Ref<View>;
+  ref?: React.Ref<View> | undefined;
 
   /**
    * Either children or a render prop that receives a boolean reflecting whether
@@ -74,13 +74,14 @@ export interface PressableProps
    */
   children?:
     | React.ReactNode
-    | ((state: PressableStateCallbackType) => React.ReactNode);
+    | ((state: PressableStateCallbackType) => React.ReactNode)
+    | undefined;
 
   /**
    * Whether a press gesture can be interrupted by a parent gesture such as a
    * scroll event. Defaults to true.
    */
-  cancelable?: null | boolean;
+  cancelable?: null | boolean | undefined;
 
   /**
    * Duration to wait after hover in before calling `onHoverIn`.
@@ -88,7 +89,7 @@ export interface PressableProps
    *
    * NOTE: not present in RN docs
    */
-  delayHoverIn?: number | null;
+  delayHoverIn?: number | null | undefined;
 
   /**
    * Duration to wait after hover out before calling `onHoverOut`.
@@ -96,45 +97,45 @@ export interface PressableProps
    *
    * NOTE: not present in RN docs
    */
-  delayHoverOut?: number | null;
+  delayHoverOut?: number | null | undefined;
 
   /**
    * Duration (in milliseconds) from `onPressIn` before `onLongPress` is called.
    */
-  delayLongPress?: null | number;
+  delayLongPress?: null | number | undefined;
 
   /**
    * Whether the press behavior is disabled.
    */
-  disabled?: null | boolean;
+  disabled?: null | boolean | undefined;
 
   /**
    * Additional distance outside of this view in which a press is detected.
    */
-  hitSlop?: null | Insets | number;
+  hitSlop?: null | Insets | number | undefined;
 
   /**
    * Additional distance outside of this view in which a touch is considered a
    * press before `onPressOut` is triggered.
    */
-  pressRetentionOffset?: null | Insets | number;
+  pressRetentionOffset?: null | Insets | number | undefined;
 
   /**
    * If true, doesn't play system sound on touch.
    * @platform android
    */
-  android_disableSound?: null | boolean;
+  android_disableSound?: null | boolean | undefined;
 
   /**
    * Enables the Android ripple effect and configures its color.
    * @platform android
    */
-  android_ripple?: null | PressableAndroidRippleConfig;
+  android_ripple?: null | PressableAndroidRippleConfig | undefined;
 
   /**
    * Used only for documentation or testing (e.g. snapshot testing).
    */
-  testOnly_pressed?: null | boolean;
+  testOnly_pressed?: null | boolean | undefined;
 
   /**
    * Either view styles or a function that receives a boolean reflecting whether
@@ -142,33 +143,34 @@ export interface PressableProps
    */
   style?:
     | StyleProp<ViewStyle>
-    | ((state: PressableStateCallbackType) => StyleProp<ViewStyle>);
+    | ((state: PressableStateCallbackType) => StyleProp<ViewStyle>)
+    | undefined;
 
   /**
    * Duration (in milliseconds) to wait after press down before calling onPressIn.
    */
-  unstable_pressDelay?: number;
+  unstable_pressDelay?: number | undefined;
 
   /**
    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
    * used with the Pressable's gesture handlers.
    */
-  simultaneousWithExternalGesture?: RelationPropType;
+  simultaneousWithExternalGesture?: RelationPropType | undefined;
 
   /**
    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
    * used with the Pressable's gesture handlers.
    */
-  requireExternalGestureToFail?: RelationPropType;
+  requireExternalGestureToFail?: RelationPropType | undefined;
 
   /**
    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
    * used with the Pressable's gesture handlers.
    */
-  blocksExternalGesture?: RelationPropType;
+  blocksExternalGesture?: RelationPropType | undefined;
 
   /**
    * @deprecated This property is no longer used, and will be removed in the future.
    */
-  dimensionsAfterResize?: PressableDimensions;
+  dimensionsAfterResize?: PressableDimensions | undefined;
 }
